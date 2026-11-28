@@ -2,6 +2,13 @@
 
 # Janassan
 
+[![Release](https://img.shields.io/github/v/release/mh9692714-ctrl/Janassan?color=C5A572)](https://github.com/mh9692714-ctrl/Janassan/releases)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-C5A572)
+![Platform](https://img.shields.io/badge/Platform-Kali_Linux-557C94?logo=kalilinux)
+![Recon](https://img.shields.io/badge/Recon-Passive-238636)
+[![Stars](https://img.shields.io/github/stars/mh9692714-ctrl/Janassan)](https://github.com/mh9692714-ctrl/Janassan/stargazers)
+
 Janassan is a command-line tool for passive subdomain enumeration, historical tracking and
 intelligence. It discovers subdomains of domains you are authorised to assess, stores every
 observation in a local SQLite database, attaches dated historical evidence where public
