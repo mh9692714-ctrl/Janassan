@@ -56,6 +56,14 @@ Check available data sources:
 janassan sources
 ```
 
+## Demo
+
+Janassan in action — passive subdomain enumeration and chronological sorting.
+
+![Janassan Terminal Demo](assets/demo.png)
+
+*Target and subdomain names have been redacted for privacy.*
+
 ## Features
 
 - Passive enumeration from Subfinder, crt.sh (Certificate Transparency), AlienVault OTX passive
