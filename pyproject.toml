@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "janassan"
+version = "1.0.0"
+description = "Janassan: passive subdomain enumeration, historical tracking and intelligence for authorised security work"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["rich>=13.0"]
+keywords = ["subdomain", "reconnaissance", "bug-bounty", "certificate-transparency"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+janassan = "janassan.cli:main"
+
+[tool.setuptools]
+packages = ["janassan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
