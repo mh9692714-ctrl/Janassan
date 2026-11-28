@@ -11,6 +11,44 @@ Use it only against targets covered by a bug bounty programme, a contract, or yo
 infrastructure. Janassan is passive: it queries third-party data sources and never contacts,
 resolves, scans, probes or brute-forces the discovered hosts.
 
+## Quick Start
+
+Install Janassan on Kali Linux:
+
+```bash
+sudo apt update
+sudo apt install -y git pipx
+git clone https://github.com/mh9692714-ctrl/Janassan.git
+cd Janassan
+pipx install .
+pipx ensurepath
+```
+
+Open a new terminal and verify the installation:
+
+```bash
+janassan --version
+janassan --help
+```
+
+Run your first passive scan against an authorized domain:
+
+```bash
+janassan scan example.com --sort creation --order desc
+```
+
+For additional enumeration coverage, install Subfinder:
+
+```bash
+sudo apt install -y subfinder
+```
+
+Check available data sources:
+
+```bash
+janassan sources
+```
+
 ## Features
 
 - Passive enumeration from Subfinder, crt.sh (Certificate Transparency), AlienVault OTX passive
@@ -47,35 +85,6 @@ shows `Unknown`; nothing is ever guessed.
 `High` is reserved for a source that explicitly reports a creation date for the hostname. No free
 source does this for arbitrary subdomains, so Janassan never reports High today.
 
-## Installation (Kali Linux)
-
-Janassan needs Python 3.11 or newer (current Kali releases ship it).
-
-```bash
-sudo apt update
-sudo apt install -y python3 python3-venv python3-pip unzip
-
-unzip Janassan.zip && cd Janassan
-python3 -m venv .venv
-source .venv/bin/activate
-pip install .            # installs Janassan and its only dependency, Rich
-janassan --version
-```
-
-For development, use `pip install -e ".[dev]"` and run `pytest`.
-
-### Install from a GitHub checkout using pipx
-
-On Kali, pipx keeps the application isolated and exposes the `janassan` command on your PATH.
-After cloning this repository, run from the project directory:
-
-```bash
-sudo apt install -y pipx git
-pipx ensurepath
-pipx install .
-```
-
-Open a new terminal if necessary, then run `janassan --version` and `janassan --help`.
 
 ### Subfinder (optional but recommended)
 
@@ -271,25 +280,3 @@ MIT. See `LICENSE`.
 
 
 
-## Install from GitHub
-
-```bash
-sudo apt install git pipx subfinder -y
-pipx ensurepath
-git clone https://github.com/mh9692714-ctrl/Janassan.git
-cd Janassan
-pipx install .
-```
-
-Open a new terminal and verify the installation:
-
-```bash
-janassan --version
-janassan --help
-```
-
-## Developer
-
-Developed and maintained by [mh9692714-ctrl](https://github.com/mh9692714-ctrl).
-
-**Janassan — Every Subdomain Has a History.**
